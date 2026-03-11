@@ -7,7 +7,7 @@ This project is a universal **Visual Heartbeat** diagnostic module. It uses an a
 ## 🕹️ Live Interactive Simulation
 Don't have the hardware yet? You can test the firmware and see the signal logic in real-time using the Wokwi simulator. 
 
-[![Run on Wokwi](https://img.shields.io)]([TON_LIEN_WOKWI_ICI](https://wokwi.com/projects/458196040013992961))
+[![Run on Wokwi](https://img.shields.io)](https://wokwi.com/projects/458196040013992961)
 
 ## ⚡ Hardware Configuration & Wiring
 To build this prototype, you will need an Arduino-compatible board and a few basic components.
