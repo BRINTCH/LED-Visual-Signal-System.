@@ -1,33 +1,46 @@
-# 🤖 LED-Visual-Signal-System v1.0
-**Created by BRINTCH — Hardware Inventor & Tech Enthusiast**
+![LED Visual Signal v2.0 by BRINTCH — double flash on D12 every 1.5 seconds](signal.svg)
 
-## 💡 The Concept
-This project is a universal **Visual Heartbeat** diagnostic module. It uses an aviation-style double-flash signal to provide immediate visual confirmation that the system's firmware is active and running correctly.
+[Français](README.fr.md) · [Arduino sketch](VisualSignal/VisualSignal.ino) · [Original Wokwi simulation](https://wokwi.com/projects/458196040013992961)
 
-## 🕹️ Live Interactive Simulation
-Don't have the hardware yet? You can test the firmware and see the signal logic in real-time using the Wokwi simulator. 
+**See your Arduino loop running at a glance.** Two short flashes repeat every 1.5 seconds. The sketch uses `millis()` so you can read sensors or handle input between flashes. A heartbeat shows that the loop is advancing. It cannot verify every connected component.
 
-[![Run on Wokwi](https://img.shields.io)](https://wokwi.com/projects/458196040013992961)
+## First run
 
-## ⚡ Hardware Configuration & Wiring
-To build this prototype, you will need an Arduino-compatible board and a few basic components.
+1. With power disconnected, wire **D12 → 220 Ω resistor → red LED anode (+)**. Connect the cathode (short leg) to **GND**.
+2. Open `VisualSignal/VisualSignal.ino` in Arduino IDE. Select your board and port, then upload. No extra libraries are required.
+3. Open Serial Monitor at **9600 baud**. Send `B`, then `?`. The LED should blink steadily and the monitor should print `B`.
 
-### 📸 Circuit Diagram
-Make sure to follow the polarities and use a resistor to protect your LED!
+| Send | LED output |
+| --- | --- |
+| `H` | Default heartbeat · 100 ms on, 100 off, 100 on, 1200 off |
+| `B` | 500 ms on, 500 ms off |
+| `1` / `0` | Steady on / off |
+| `?` | Report the current mode without restarting it |
 
-![Circuit Diagram](circuit.png)
+Commands are uppercase. Each mode command restarts its cycle. Other characters, including line endings, are ignored. Reset restores `H`.
 
-### 🛠️ Components List
-- **Microcontroller:** Arduino Uno / Nano / Mega
-- **Indicator:** 1x High-Intensity LED (connected to **Pin 12**)
-- **Protection:** 1x 220 Ohm Resistor
-- **Ground:** Common **GND**
+<details>
+<summary>Arduino Uno wiring diagram</summary>
 
-## 🚀 Future Roadmap
-- [ ] **v2.0:** Audible "Bip" feedback using a Piezo Buzzer 🔊
-- [ ] **v2.1:** Proximity-based pulse frequency using Ultrasonic sensors 🛰️
-- [ ] **v3.0:** Custom 3D-printable enclosure design 📦
+![Uno, series resistor and LED](circuit.png)
 
----
-*Feel free to fork this project and adapt it to your own inventions!*
+</details>
 
+To try v2 in the original Wokwi project, replace the simulator sketch with the linked Arduino code before starting.
+
+## Verification
+
+Compiled with Arduino AVR Boards 1.8.8 for Uno, classic Nano and Mega 2560. On Uno the sketch uses 2,130 bytes of flash and 192 bytes of global RAM. Physical hardware testing is pending.
+
+Run the timing, serial and timer rollover tests without a board from the repository root.
+
+```sh
+g++ -std=c++11 -Wall -Werror tests/signal.cpp -o /tmp/signal-test
+/tmp/signal-test
+```
+
+## Next experiments
+
+Piezo feedback, proximity-controlled timing and a 3D-printable enclosure.
+
+[Geoffrey Ngoula · BRINTCH](https://github.com/BRINTCH)

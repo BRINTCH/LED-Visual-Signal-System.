@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 212">
+ <rect width="960" height="212" rx="16" fill="#0c1929"/>
+ <g font-family="monospace" font-size="16" fill="#63ebca">
+  <text x="40" y="46" letter-spacing="3">BRINTCH / ARDUINO</text>
+  <text x="40" y="110" fill="#fff" font-family="sans-serif" font-size="44" font-weight="bold">LED Visual Signal</text>
+  <text x="42" y="165" fill="#bed0e4">D12   ·   9600 baud   ·   v2.0</text>
+  <path stroke="#30455b" d="M500 54H920M500 130H920M500 40V150M640 40V150M780 40V150M920 40V150"/>
+  <path fill="none" stroke="#63ebca" stroke-width="5" d="M480 130H500V54h28v76h28V54h28v76H920"/>
+  <text x="495" y="174">0</text><text x="625" y="174">500</text><text x="760" y="174">1000</text><text x="858" y="174">1500 ms</text>
+ </g>
+</svg>
